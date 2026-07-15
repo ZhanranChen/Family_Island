@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind v4 defaults `dark:` to a `prefers-color-scheme` media query.
+ * We want a user-toggleable switch (via next-themes) instead, so we
+ * redefine `dark:` to key off a `.dark` class on <html>.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens — see README "Design decisions" for the reasoning behind
+ * these specific values. Both modes are named for the light they evoke
+ * (sand under midday sun / dusk over water) rather than generic
+ * "background/foreground" to keep the intent visible while editing.
+ */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-sand-50: #fffbf3;
+  --color-sand-100: #f6efe4;
+  --color-sand-200: #e0d3bc;
+  --color-ink-900: #2a2118;
+  --color-ink-600: #574a38;
+
+  --color-dusk-900: #0c151b;
+  --color-dusk-800: #101b22;
+  --color-dusk-700: #16242c;
+  --color-dusk-500: #24343d;
+  --color-mist-100: #f3ead9;
+
+  --color-honey-400: #f0b457;
+  --color-honey-500: #e8a33d;
+  --color-honey-600: #c9862a;
+
+  --color-moss-400: #82ac8a;
+  --color-moss-500: #6b8f71;
+  --color-moss-600: #557259;
+
+  --radius-pebble: 1.75rem;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-sand-100);
+  color: var(--color-ink-900);
+  font-family: var(--font-body);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+html.dark body {
+  background-color: var(--color-dusk-800);
+  color: var(--color-mist-100);
+}
+
+/* Respect reduced-motion preferences globally; Framer Motion components
+   should also check this via useReducedMotion(), this is the CSS-only
+   backstop for anything animated outside of React. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus everywhere, styled instead of suppressed. */
+:focus-visible {
+  outline: 2px solid var(--color-honey-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
